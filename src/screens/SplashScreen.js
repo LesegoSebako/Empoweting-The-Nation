@@ -1,5 +1,5 @@
-import React, { useEffect } from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
+import { useEffect } from "react";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 const SplashScreen = ({ navigation }) => {
   useEffect(() => {
