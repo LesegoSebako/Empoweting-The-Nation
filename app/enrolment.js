@@ -1,6 +1,9 @@
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Picker } from "@react-native-picker/picker";
+import { useRouter } from "expo-router";
 import { useState } from "react";
+
 import {
+    Alert,
     ScrollView,
     StyleSheet,
     Text,
@@ -9,14 +12,24 @@ import {
     View,
 } from "react-native";
 
+const courses = [
+  { label: "First Aid - R1500", value: "First Aid" },
+  { label: "Sewing - R1500", value: "Sewing" },
+  { label: "Landscaping - R1500", value: "Landscaping" },
+  { label: "Life Skills - R1500", value: "Life Skills" },
+  { label: "Cooking - R750", value: "Cooking" },
+  { label: "Child Minding - R750", value: "Child Minding" },
+  { label: "Garden Maintenance - R750", value: "Garden Maintenance" },
+];
+
 export default function Enrolment() {
-  const { course, price } = useLocalSearchParams();
   const router = useRouter();
 
   const [form, setForm] = useState({
     name: "",
+    surname: "",
     email: "",
-    password: "",
+    course: "",
   });
 
   const handleChange = (key, value) => {
@@ -24,20 +37,39 @@ export default function Enrolment() {
   };
 
   const handleSubmit = () => {
-    // Here you can navigate to payment or display confirmation
-    alert(`Proceeding to payment for ${course} (${price})`);
+    if (!form.name || !form.surname || !form.email || !form.course) {
+      Alert.alert(
+        "Missing Info",
+        "Please fill in all fields and select a course."
+      );
+      return;
+    }
+
+    // Navigate to payment page
+    router.push({
+      pathname: "/payment",
+      params: { ...form },
+    });
   };
 
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.header}>Enrolment Form</Text>
 
-      <Text style={styles.label}>Full Name</Text>
+      <Text style={styles.label}>First Name</Text>
       <TextInput
         style={styles.input}
-        placeholder="Enter your name"
+        placeholder="Enter your first name"
         value={form.name}
         onChangeText={(v) => handleChange("name", v)}
+      />
+
+      <Text style={styles.label}>Surname</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your surname"
+        value={form.surname}
+        onChangeText={(v) => handleChange("surname", v)}
       />
 
       <Text style={styles.label}>Email Address</Text>
@@ -49,18 +81,17 @@ export default function Enrolment() {
         keyboardType="email-address"
       />
 
-      <Text style={styles.label}>Password</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter your password"
-        value={form.password}
-        onChangeText={(v) => handleChange("password", v)}
-        secureTextEntry
-      />
-
-      <View style={styles.courseInfo}>
-        <Text style={styles.courseText}>Course: {course}</Text>
-        <Text style={styles.courseText}>Price: {price}</Text>
+      <Text style={styles.label}>Select Course</Text>
+      <View style={styles.pickerContainer}>
+        <Picker
+          selectedValue={form.course}
+          onValueChange={(value) => handleChange("course", value)}
+        >
+          <Picker.Item label="-- Choose a course --" value="" />
+          {courses.map((c, index) => (
+            <Picker.Item key={index} label={c.label} value={c.value} />
+          ))}
+        </Picker>
       </View>
 
       <TouchableOpacity style={styles.button} onPress={handleSubmit}>
@@ -75,11 +106,7 @@ export default function Enrolment() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-    padding: 20,
-  },
+  container: { flex: 1, backgroundColor: "#fff", padding: 20 },
   header: {
     fontSize: 24,
     fontWeight: "bold",
@@ -87,11 +114,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     color: "#333",
   },
-  label: {
-    fontSize: 16,
-    marginBottom: 5,
-    color: "#555",
-  },
+  label: { fontSize: 16, marginBottom: 5, color: "#555" },
   input: {
     borderWidth: 1,
     borderColor: "#ccc",
@@ -99,15 +122,11 @@ const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 15,
   },
-  courseInfo: {
-    backgroundColor: "#f8f9fa",
-    padding: 15,
+  pickerContainer: {
+    borderWidth: 1,
+    borderColor: "#ccc",
     borderRadius: 8,
     marginBottom: 20,
-  },
-  courseText: {
-    fontSize: 16,
-    color: "#333",
   },
   button: {
     backgroundColor: "#28a745",
@@ -115,11 +134,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: "center",
   },
-  buttonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
+  buttonText: { color: "#fff", fontSize: 16, fontWeight: "bold" },
   backButton: {
     marginTop: 10,
     backgroundColor: "#6c757d",
@@ -127,8 +142,5 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: "center",
   },
-  backText: {
-    color: "#fff",
-    fontSize: 16,
-  },
+  backText: { color: "#fff", fontSize: 16 },
 });

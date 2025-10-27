@@ -15,7 +15,7 @@ const courseDetails = {
     description:
       "Learn life-saving first aid techniques to respond effectively during emergencies. Ideal for all skill levels.",
     duration: "6 Months",
-    price: "R1500",
+    price: "1500",
   },
   sewing: {
     title: "Sewing",
@@ -23,15 +23,15 @@ const courseDetails = {
     description:
       "Gain sewing and tailoring skills to create, alter, and design garments. Suitable for personal or business growth.",
     duration: "6 Months",
-    price: "R1500",
+    price: "1500",
   },
   landscaping: {
     title: "Landscaping",
     image: "https://via.placeholder.com/350x180.png?text=Landscaping",
     description:
-      "Learn to design, plan, and maintain outdoor spaces. Develop the creativity to build beautiful gardens and lawns.",
+      "Learn to design, plan, and maintain outdoor spaces. Develop creativity to build beautiful gardens and lawns.",
     duration: "6 Months",
-    price: "R1500",
+    price: "1500",
   },
   "life-skills": {
     title: "Life Skills",
@@ -39,7 +39,7 @@ const courseDetails = {
     description:
       "Enhance personal and professional development through communication, teamwork, and leadership training.",
     duration: "6 Months",
-    price: "R1500",
+    price: "1500",
   },
   cooking: {
     title: "Cooking",
@@ -47,7 +47,7 @@ const courseDetails = {
     description:
       "Master cooking fundamentals and creative meal preparation. Great for beginners and aspiring caterers.",
     duration: "6 Weeks",
-    price: "R750",
+    price: "750",
   },
   "child-minding": {
     title: "Child Minding",
@@ -55,7 +55,7 @@ const courseDetails = {
     description:
       "Understand child safety, nutrition, and development to provide quality care for infants and children.",
     duration: "6 Weeks",
-    price: "R750",
+    price: "750",
   },
   "garden-maintenance": {
     title: "Garden Maintenance",
@@ -63,7 +63,7 @@ const courseDetails = {
     description:
       "Learn to maintain gardens and outdoor areas — from planting to pest control — for residential and commercial spaces.",
     duration: "6 Weeks",
-    price: "R750",
+    price: "750",
   },
 };
 
@@ -92,13 +92,22 @@ export default function CourseDetail() {
       <Image source={{ uri: selected.image }} style={styles.image} />
       <Text style={styles.description}>{selected.description}</Text>
       <Text style={styles.detail}>Duration: {selected.duration}</Text>
-      <Text style={styles.price}>Price: {selected.price}</Text>
+      <Text style={styles.price}>Price: R{selected.price}</Text>
 
-      <TouchableOpacity style={styles.enrolButton}>
-              <Text style={styles.enrolText}>Enrol Now</Text>
-              
+      {/* ✅ Enrol Now Button */}
+      <TouchableOpacity
+        style={styles.enrolButton}
+        onPress={() =>
+          router.push({
+            pathname: "/enrolment",
+            params: { course: selected.title, price: selected.price },
+          })
+        }
+      >
+        <Text style={styles.enrolText}>Enrol Now</Text>
       </TouchableOpacity>
 
+      {/* Back Button */}
       <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
         <Text style={styles.backText}>Back to Courses</Text>
       </TouchableOpacity>
@@ -154,6 +163,7 @@ const styles = StyleSheet.create({
   enrolText: {
     color: "#fff",
     fontSize: 16,
+    fontWeight: "600",
   },
   backButton: {
     backgroundColor: "#6c757d",
