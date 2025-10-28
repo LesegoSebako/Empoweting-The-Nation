@@ -8,11 +8,11 @@ import {
   View,
 } from "react-native";
 
-// Update course details with local images
+// Make sure these images exist in: /assets/images/
 const courseDetails = {
   "first-aid": {
     title: "First Aid",
-    image: require("../assets/images/first-aid.jpeg"),
+    image: require("../assets/images/first-aid.jpg"),
     description:
       "Learn life-saving first aid techniques to respond effectively during emergencies. Ideal for all skill levels.",
     duration: "6 Months",
@@ -20,7 +20,7 @@ const courseDetails = {
   },
   sewing: {
     title: "Sewing",
-    image: require("../assets/images/sewing.png"),
+    image: require("../assets/images/Sewing.jpg"),
     description:
       "Gain sewing and tailoring skills to create, alter, and design garments. Suitable for personal or business growth.",
     duration: "6 Months",
@@ -28,7 +28,7 @@ const courseDetails = {
   },
   landscaping: {
     title: "Landscaping",
-    image: require("../assets/images/landscaping.png"),
+    image: require("../assets/images/Landscaping.jpg"),
     description:
       "Learn to design, plan, and maintain outdoor spaces. Develop creativity to build beautiful gardens and lawns.",
     duration: "6 Months",
@@ -36,7 +36,7 @@ const courseDetails = {
   },
   "life-skills": {
     title: "Life Skills",
-    image: require("../assets/images/life-skills.png"),
+    image: require("../assets/images/life-skills.jpg"),
     description:
       "Enhance personal and professional development through communication, teamwork, and leadership training.",
     duration: "6 Months",
@@ -44,7 +44,7 @@ const courseDetails = {
   },
   cooking: {
     title: "Cooking",
-    image: require("../assets/images/cooking.png"),
+    image: require("../assets/images/Cooking.jpeg"),
     description:
       "Master cooking fundamentals and creative meal preparation. Great for beginners and aspiring caterers.",
     duration: "6 Weeks",
@@ -52,7 +52,7 @@ const courseDetails = {
   },
   "child-minding": {
     title: "Child Minding",
-    image: require("../assets/images/child-minding.png"),
+    image: require("../assets/images/child-minding.jpeg"),
     description:
       "Understand child safety, nutrition, and development to provide quality care for infants and children.",
     duration: "6 Weeks",
@@ -60,7 +60,7 @@ const courseDetails = {
   },
   "garden-maintenance": {
     title: "Garden Maintenance",
-    image: require("../assets/images/garden-maintenance.png"),
+    image: require("../assets/images/garden-maintenance.jpg"),
     description:
       "Learn to maintain gardens and outdoor areas — from planting to pest control — for residential and commercial spaces.",
     duration: "6 Weeks",
