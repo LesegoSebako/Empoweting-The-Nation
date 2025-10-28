@@ -1,15 +1,15 @@
 import { Picker } from "@react-native-picker/picker";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-
 import {
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  ImageBackground,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 const courses = [
@@ -28,7 +28,6 @@ const courses = [
 
 export default function Enrolment() {
   const router = useRouter();
-
   const [form, setForm] = useState({
     name: "",
     surname: "",
@@ -38,7 +37,6 @@ export default function Enrolment() {
   });
 
   const handleChange = (key, value) => {
-    // Automatically set price if course selected
     if (key === "course") {
       const selectedCourse = courses.find((c) => c.value === value);
       setForm({
@@ -59,8 +57,6 @@ export default function Enrolment() {
       );
       return;
     }
-
-    // Navigate to confirmation page
     router.push({
       pathname: "/confirmation",
       params: { ...form },
@@ -68,60 +64,69 @@ export default function Enrolment() {
   };
 
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.header}>Enrolment Form</Text>
+    <ImageBackground
+      source={require("../assets/images/enrolment-bg.jpg")} // background image
+      style={{ flex: 1 }}
+      resizeMode="cover"
+    >
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.header}>Enrolment Form</Text>
 
-      <Text style={styles.label}>First Name</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter your first name"
-        value={form.name}
-        onChangeText={(v) => handleChange("name", v)}
-      />
+        <Text style={styles.label}>First Name</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Enter your first name"
+          value={form.name}
+          onChangeText={(v) => handleChange("name", v)}
+        />
 
-      <Text style={styles.label}>Surname</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter your surname"
-        value={form.surname}
-        onChangeText={(v) => handleChange("surname", v)}
-      />
+        <Text style={styles.label}>Surname</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Enter your surname"
+          value={form.surname}
+          onChangeText={(v) => handleChange("surname", v)}
+        />
 
-      <Text style={styles.label}>Email Address</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter your email"
-        value={form.email}
-        onChangeText={(v) => handleChange("email", v)}
-        keyboardType="email-address"
-      />
+        <Text style={styles.label}>Email Address</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Enter your email"
+          value={form.email}
+          onChangeText={(v) => handleChange("email", v)}
+          keyboardType="email-address"
+        />
 
-      <Text style={styles.label}>Select Course</Text>
-      <View style={styles.pickerContainer}>
-        <Picker
-          selectedValue={form.course}
-          onValueChange={(value) => handleChange("course", value)}
+        <Text style={styles.label}>Select Course</Text>
+        <View style={styles.pickerContainer}>
+          <Picker
+            selectedValue={form.course}
+            onValueChange={(value) => handleChange("course", value)}
+          >
+            <Picker.Item label="-- Choose a course --" value="" />
+            {courses.map((c, index) => (
+              <Picker.Item key={index} label={c.label} value={c.value} />
+            ))}
+          </Picker>
+        </View>
+
+        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+          <Text style={styles.buttonText}>Confirm Enrolment</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => router.back()}
         >
-          <Picker.Item label="-- Choose a course --" value="" />
-          {courses.map((c, index) => (
-            <Picker.Item key={index} label={c.label} value={c.value} />
-          ))}
-        </Picker>
-      </View>
-
-      <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-        <Text style={styles.buttonText}>Confirm Enrolment</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-        <Text style={styles.backText}>Back</Text>
-      </TouchableOpacity>
-    </ScrollView>
+          <Text style={styles.backText}>Back</Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff", padding: 20 },
+  container: { padding: 20 },
   header: {
     fontSize: 24,
     fontWeight: "bold",
@@ -136,22 +141,24 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 10,
     marginBottom: 15,
+    backgroundColor: "rgba(255,255,255,0.85)",
   },
   pickerContainer: {
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 8,
     marginBottom: 20,
+    backgroundColor: "rgba(255,255,255,0.85)",
   },
   button: {
     backgroundColor: "#28a745",
     paddingVertical: 12,
     borderRadius: 8,
     alignItems: "center",
+    marginBottom: 10,
   },
   buttonText: { color: "#fff", fontSize: 16, fontWeight: "bold" },
   backButton: {
-    marginTop: 10,
     backgroundColor: "#6c757d",
     paddingVertical: 10,
     borderRadius: 8,
