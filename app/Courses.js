@@ -1,10 +1,11 @@
 import { Link } from "expo-router";
 import {
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 const courses = [
@@ -66,77 +67,77 @@ const courses = [
   },
 ];
 
+// Calculate card width based on screen width
+const screenWidth = Dimensions.get("window").width;
+const cardWidth = (screenWidth - 60) / 2; // 20 padding + 10 margin * 2
+
 export default function Courses() {
+  const renderItem = ({ item }) => (
+    <View style={[styles.card, { width: cardWidth }]}>
+      <Text style={styles.courseName}>{item.name}</Text>
+      <Text style={styles.details}>
+        Duration: {item.duration} | Price: {item.price}
+      </Text>
+      <Text style={styles.description}>{item.description}</Text>
+
+      <Link href={`/CourseDetail?course=${item.id}`} asChild>
+        <TouchableOpacity style={styles.moreInfo}>
+          <Text style={styles.moreInfoText}>More Info</Text>
+        </TouchableOpacity>
+      </Link>
+    </View>
+  );
+
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.header}>Courses Offered</Text>
-
-      {courses.map((course) => (
-        <View key={course.id} style={styles.card}>
-          <Text style={styles.courseName}>{course.name}</Text>
-          <Text style={styles.details}>
-            Duration: {course.duration} | Price: {course.price}
-          </Text>
-          <Text style={styles.description}>{course.description}</Text>
-
-          <Link href={`/CourseDetail?course=${course.id}`} asChild>
-            <TouchableOpacity style={styles.moreInfo}>
-              <Text style={styles.moreInfoText}>More Info</Text>
-            </TouchableOpacity>
-          </Link>
-        </View>
-      ))}
-    </ScrollView>
+    <FlatList
+      data={courses}
+      keyExtractor={(item) => item.id}
+      renderItem={renderItem}
+      numColumns={2}
+      contentContainerStyle={styles.container}
+      columnWrapperStyle={{ justifyContent: "space-between", marginBottom: 20 }}
+    />
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: "#fff",
     padding: 20,
   },
-  header: {
-    fontSize: 26,
+  courseName: {
+    fontSize: 18,
     fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 20,
-    color: "#333",
+    color: "#007bff",
+    marginBottom: 5,
+  },
+  details: {
+    fontSize: 13,
+    color: "#444",
+    marginBottom: 5,
+  },
+  description: {
+    fontSize: 14,
+    color: "#555",
+    marginBottom: 10,
   },
   card: {
     backgroundColor: "#f8f9fa",
     borderRadius: 12,
-    padding: 15,
-    marginBottom: 20,
+    padding: 10,
     shadowColor: "#000",
     shadowOpacity: 0.1,
     shadowRadius: 3,
     elevation: 3,
   },
-  courseName: {
-    fontSize: 20,
-    fontWeight: "bold",
-    color: "#007bff",
-  },
-  details: {
-    fontSize: 14,
-    color: "#444",
-    marginBottom: 5,
-  },
-  description: {
-    fontSize: 15,
-    color: "#555",
-    marginBottom: 10,
-  },
   moreInfo: {
     backgroundColor: "#007bff",
-    paddingVertical: 8,
+    paddingVertical: 6,
     borderRadius: 8,
     alignItems: "center",
   },
   moreInfoText: {
     color: "#fff",
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "600",
   },
 });

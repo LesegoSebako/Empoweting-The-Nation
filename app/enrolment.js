@@ -13,13 +13,17 @@ import {
 } from "react-native";
 
 const courses = [
-  { label: "First Aid - R1500", value: "First Aid" },
-  { label: "Sewing - R1500", value: "Sewing" },
-  { label: "Landscaping - R1500", value: "Landscaping" },
-  { label: "Life Skills - R1500", value: "Life Skills" },
-  { label: "Cooking - R750", value: "Cooking" },
-  { label: "Child Minding - R750", value: "Child Minding" },
-  { label: "Garden Maintenance - R750", value: "Garden Maintenance" },
+  { label: "First Aid - R1500", value: "First Aid", price: 1500 },
+  { label: "Sewing - R1500", value: "Sewing", price: 1500 },
+  { label: "Landscaping - R1500", value: "Landscaping", price: 1500 },
+  { label: "Life Skills - R1500", value: "Life Skills", price: 1500 },
+  { label: "Cooking - R750", value: "Cooking", price: 750 },
+  { label: "Child Minding - R750", value: "Child Minding", price: 750 },
+  {
+    label: "Garden Maintenance - R750",
+    value: "Garden Maintenance",
+    price: 750,
+  },
 ];
 
 export default function Enrolment() {
@@ -30,10 +34,21 @@ export default function Enrolment() {
     surname: "",
     email: "",
     course: "",
+    price: "",
   });
 
   const handleChange = (key, value) => {
-    setForm({ ...form, [key]: value });
+    // Automatically set price if course selected
+    if (key === "course") {
+      const selectedCourse = courses.find((c) => c.value === value);
+      setForm({
+        ...form,
+        course: value,
+        price: selectedCourse ? selectedCourse.price : "",
+      });
+    } else {
+      setForm({ ...form, [key]: value });
+    }
   };
 
   const handleSubmit = () => {
@@ -45,9 +60,9 @@ export default function Enrolment() {
       return;
     }
 
-    // Navigate to payment page
+    // Navigate to confirmation page
     router.push({
-      pathname: "/payment",
+      pathname: "/confirmation",
       params: { ...form },
     });
   };
@@ -95,7 +110,7 @@ export default function Enrolment() {
       </View>
 
       <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-        <Text style={styles.buttonText}>Continue to Payment</Text>
+        <Text style={styles.buttonText}>Confirm Enrolment</Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
