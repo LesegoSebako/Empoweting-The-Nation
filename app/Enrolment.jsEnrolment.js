@@ -1,0 +1,159 @@
+import { Picker } from "@react-native-picker/picker";
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import {
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+
+const courses = [
+  { label: "First Aid - R1500", value: "First Aid" },
+  { label: "Sewing - R1500", value: "Sewing" },
+  { label: "Landscaping - R1500", value: "Landscaping" },
+  { label: "Life Skills - R1500", value: "Life Skills" },
+  { label: "Cooking - R750", value: "Cooking" },
+  { label: "Child Minding - R750", value: "Child Minding" },
+  { label: "Garden Maintenance - R750", value: "Garden Maintenance" },
+];
+
+export default function Enrolment() {
+  const router = useRouter();
+  const [form, setForm] = useState({
+    name: "",
+    surname: "",
+    email: "",
+    course: "",
+  });
+
+  const handleChange = (key, value) => {
+    setForm({ ...form, [key]: value });
+  };
+
+  const handleSubmit = () => {
+    if (!form.name || !form.surname || !form.email || !form.course) {
+      Alert.alert(
+        "Missing Info",
+        "Please fill in all fields and select a course."
+      );
+      return;
+    }
+
+    // Navigate to payment page
+    router.push({
+      pathname: "/payment",
+      params: { ...form },
+    });
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      <Text style={styles.header}>Enrolment Form</Text>
+
+      <Text style={styles.label}>First Name</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your first name"
+        value={form.name}
+        onChangeText={(v) => handleChange("name", v)}
+      />
+
+      <Text style={styles.label}>Surname</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your surname"
+        value={form.surname}
+        onChangeText={(v) => handleChange("surname", v)}
+      />
+
+      <Text style={styles.label}>Email Address</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your email"
+        value={form.email}
+        onChangeText={(v) => handleChange("email", v)}
+        keyboardType="email-address"
+      />
+
+      <Text style={styles.label}>Select Course</Text>
+      <View style={styles.pickerContainer}>
+        <Picker
+          selectedValue={form.course}
+          onValueChange={(value) => handleChange("course", value)}
+        >
+          <Picker.Item label="-- Choose a course --" value="" />
+          {courses.map((c, index) => (
+            <Picker.Item key={index} label={c.label} value={c.value} />
+          ))}
+        </Picker>
+      </View>
+
+      <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+        <Text style={styles.buttonText}>Continue to Payment</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+        <Text style={styles.backText}>Back</Text>
+      </TouchableOpacity>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    padding: 20,
+  },
+  header: {
+    fontSize: 24,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 20,
+    color: "#333",
+  },
+  label: {
+    fontSize: 16,
+    marginBottom: 5,
+    color: "#555",
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    padding: 10,
+    marginBottom: 15,
+  },
+  pickerContainer: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    marginBottom: 20,
+  },
+  button: {
+    backgroundColor: "#28a745",
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  backButton: {
+    marginTop: 10,
+    backgroundColor: "#6c757d",
+    paddingVertical: 10,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  backText: {
+    color: "#fff",
+    fontSize: 16,
+  },
+});
