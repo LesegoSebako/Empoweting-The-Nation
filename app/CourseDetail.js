@@ -9,7 +9,7 @@ import {
   View,
 } from "react-native";
 
-// Make sure these images exist in: /assets/images/
+// Course data
 const courseDetails = {
   "first-aid": {
     title: "First Aid",
@@ -76,7 +76,7 @@ export default function CourseDetail() {
 
   if (!selected) {
     return (
-      <View style={styles.container}>
+      <View style={styles.errorContainer}>
         <Text style={styles.error}>Course not found</Text>
         <TouchableOpacity
           onPress={() => router.back()}
@@ -90,138 +90,119 @@ export default function CourseDetail() {
 
   return (
     <LinearGradient
-      colors={["#f0f4ff", "#e8f0ff", "#ffffff"]}
+      colors={["#0f172a", "#0d9488", "#22c55e"]} // dark navy → teal → emerald
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
       style={styles.gradient}
     >
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.card}>
-          <Text style={styles.header}>{selected.title}</Text>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.header}>{selected.title}</Text>
+        <Image source={selected.image} style={styles.image} />
+        <Text style={styles.description}>{selected.description}</Text>
+        <Text style={styles.detail}>Duration: {selected.duration}</Text>
+        <Text style={styles.price}>Price: R{selected.price}</Text>
 
-          <Image source={selected.image} style={styles.image} />
-
-          <Text style={styles.description}>{selected.description}</Text>
-
-          <View style={styles.infoBox}>
-            <Text style={styles.detail}>📅 Duration: {selected.duration}</Text>
-            <Text style={styles.price}>💰 Price: R{selected.price}</Text>
-          </View>
-
-          <TouchableOpacity
-            onPress={() =>
-              router.push({
-                pathname: "/enrolment",
-                params: { course: course, price: selected.price },
-              })
-            }
+        <TouchableOpacity
+          style={styles.enrolButton}
+          onPress={() =>
+            router.push({
+              pathname: "/enrolment",
+              params: { course: course, price: selected.price },
+            })
+          }
+        >
+          <LinearGradient
+            colors={["#16a34a", "#22c55e", "#86efac"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.buttonGradient}
           >
-            <LinearGradient
-              colors={["#28a745", "#34d058"]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.enrolButton}
-            >
-              <Text style={styles.enrolText}>Enrol Now</Text>
-            </LinearGradient>
-          </TouchableOpacity>
+            <Text style={styles.enrolText}>Enrol Now</Text>
+          </LinearGradient>
+        </TouchableOpacity>
 
-          <TouchableOpacity
-            onPress={() => router.back()}
-            style={styles.backButton}
-          >
-            <Text style={styles.backText}>⬅ Back to Courses</Text>
-          </TouchableOpacity>
-        </View>
+        <TouchableOpacity
+          onPress={() => router.back()}
+          style={styles.backButton}
+        >
+          <Text style={styles.backText}>Back to Courses</Text>
+        </TouchableOpacity>
       </ScrollView>
     </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  gradient: {
-    flex: 1,
-  },
-  scroll: {
+  gradient: { flex: 1 },
+  container: {
     padding: 20,
     alignItems: "center",
   },
-  card: {
-    width: "100%",
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    padding: 20,
-    shadowColor: "#000",
-    shadowOpacity: 0.15,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 6,
-  },
   header: {
     fontSize: 28,
-    fontWeight: "800",
-    color: "#2c3e50",
-    textAlign: "center",
+    fontWeight: "bold",
+    color: "#fff",
     marginBottom: 15,
+    textShadowColor: "rgba(0, 0, 0, 0.3)",
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 4,
+    textAlign: "center",
   },
   image: {
     width: "100%",
     height: 220,
-    borderRadius: 12,
-    marginBottom: 20,
+    borderRadius: 16,
+    marginBottom: 15,
   },
   description: {
     fontSize: 16,
-    color: "#555",
-    lineHeight: 22,
+    color: "#f0fdf4",
     textAlign: "center",
-    marginBottom: 15,
-  },
-  infoBox: {
-    backgroundColor: "#f8f9fa",
-    padding: 10,
-    borderRadius: 10,
-    marginBottom: 20,
+    marginBottom: 10,
   },
   detail: {
     fontSize: 16,
-    color: "#333",
-    textAlign: "center",
+    color: "#e0f2fe",
     marginBottom: 5,
+    textAlign: "center",
   },
   price: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#007bff",
+    color: "#bbf7d0",
     textAlign: "center",
+    marginBottom: 25,
   },
   enrolButton: {
+    width: "100%",
+    borderRadius: 10,
+    overflow: "hidden",
+    marginBottom: 12,
+  },
+  buttonGradient: {
     paddingVertical: 12,
     borderRadius: 10,
     alignItems: "center",
-    marginBottom: 15,
-    shadowColor: "#28a745",
-    shadowOpacity: 0.4,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 4 },
   },
   enrolText: {
     color: "#fff",
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: "700",
   },
   backButton: {
-    backgroundColor: "#6c757d",
-    paddingVertical: 12,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    paddingVertical: 10,
     borderRadius: 10,
     alignItems: "center",
+    width: "100%",
   },
-  backText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
+  backText: { color: "#fff", fontSize: 16, fontWeight: "600" },
+  errorContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#0f172a",
   },
-  error: {
-    fontSize: 18,
-    textAlign: "center",
-    marginVertical: 20,
-  },
+  error: { color: "#f87171", fontSize: 18, marginBottom: 10 },
 });
+
