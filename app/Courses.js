@@ -1,3 +1,5 @@
+import { Ionicons } from "@expo/vector-icons"; // 👈 original icons
+import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
 import {
   Dimensions,
@@ -12,6 +14,7 @@ const courses = [
   {
     id: "first-aid",
     name: "First Aid",
+    icon: "medical",
     duration: "6 Months",
     price: "R1500",
     description:
@@ -20,6 +23,7 @@ const courses = [
   {
     id: "sewing",
     name: "Sewing",
+    icon: "cut",
     duration: "6 Months",
     price: "R1500",
     description:
@@ -28,6 +32,7 @@ const courses = [
   {
     id: "landscaping",
     name: "Landscaping",
+    icon: "leaf",
     duration: "6 Months",
     price: "R1500",
     description:
@@ -36,6 +41,7 @@ const courses = [
   {
     id: "life-skills",
     name: "Life Skills",
+    icon: "people",
     duration: "6 Months",
     price: "R1500",
     description:
@@ -44,6 +50,7 @@ const courses = [
   {
     id: "cooking",
     name: "Cooking",
+    icon: "restaurant",
     duration: "6 Weeks",
     price: "R750",
     description:
@@ -52,6 +59,7 @@ const courses = [
   {
     id: "child-minding",
     name: "Child Minding",
+    icon: "happy",
     duration: "6 Weeks",
     price: "R750",
     description:
@@ -60,6 +68,7 @@ const courses = [
   {
     id: "garden-maintenance",
     name: "Garden Maintenance",
+    icon: "flower",
     duration: "6 Weeks",
     price: "R750",
     description:
@@ -67,25 +76,46 @@ const courses = [
   },
 ];
 
-// Calculate card width based on screen width
 const screenWidth = Dimensions.get("window").width;
-const cardWidth = (screenWidth - 60) / 2; // 20 padding + 10 margin * 2
+const cardWidth = (screenWidth - 60) / 2;
 
 export default function Courses() {
   const renderItem = ({ item }) => (
-    <View style={[styles.card, { width: cardWidth }]}>
-      <Text style={styles.courseName}>{item.name}</Text>
-      <Text style={styles.details}>
-        Duration: {item.duration} | Price: {item.price}
-      </Text>
-      <Text style={styles.description}>{item.description}</Text>
+    <LinearGradient
+      colors={["#0f172a", "#0d9488", "#22c55e"]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={[styles.card, { width: cardWidth }]}
+    >
+      <View style={styles.cardContent}>
+        <View style={styles.iconTitle}>
+          <Ionicons
+            name={item.icon}
+            size={20}
+            color="#fff"
+            style={{ marginRight: 6 }}
+          />
+          <Text style={styles.courseName}>{item.name}</Text>
+        </View>
+        <Text style={styles.details}>
+          Duration: {item.duration} | Price: {item.price}
+        </Text>
+        <Text style={styles.description}>{item.description}</Text>
+      </View>
 
       <Link href={`/CourseDetail?course=${item.id}`} asChild>
-        <TouchableOpacity style={styles.moreInfo}>
-          <Text style={styles.moreInfoText}>More Info</Text>
+        <TouchableOpacity>
+          <LinearGradient
+            colors={["#16a34a", "#22c55e", "#86efac"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.moreInfo}
+          >
+            <Text style={styles.moreInfoText}>More Info</Text>
+          </LinearGradient>
         </TouchableOpacity>
       </Link>
-    </View>
+    </LinearGradient>
   );
 
   return (
@@ -103,35 +133,43 @@ export default function Courses() {
 const styles = StyleSheet.create({
   container: {
     padding: 20,
+    backgroundColor: "#fff",
+  },
+  card: {
+    borderRadius: 14,
+    padding: 15,
+    shadowColor: "#000",
+    shadowOpacity: 0.15,
+    shadowRadius: 5,
+    elevation: 4,
+    justifyContent: "space-between",
+    height: 300,
+  },
+  cardContent: {
+    flex: 1,
+  },
+  iconTitle: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 8,
   },
   courseName: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "bold",
-    color: "#007bff",
-    marginBottom: 5,
+    color: "#fff",
   },
   details: {
     fontSize: 13,
-    color: "#444",
+    color: "#e0f7f7",
     marginBottom: 5,
   },
   description: {
     fontSize: 14,
-    color: "#555",
+    color: "#d0f0f0",
     marginBottom: 10,
   },
-  card: {
-    backgroundColor: "#f8f9fa",
-    borderRadius: 12,
-    padding: 10,
-    shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 3,
-  },
   moreInfo: {
-    backgroundColor: "#007bff",
-    paddingVertical: 6,
+    paddingVertical: 8,
     borderRadius: 8,
     alignItems: "center",
   },
