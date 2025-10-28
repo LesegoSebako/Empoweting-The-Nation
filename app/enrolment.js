@@ -4,6 +4,8 @@ import { useState } from "react";
 import {
   Alert,
   ImageBackground,
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -65,68 +67,95 @@ export default function Enrolment() {
 
   return (
     <ImageBackground
-      source={require("../assets/images/enrolment-bg.jpg")} // background image
+      source={require("../assets/images/enrolment-bg.jpg")}
       style={{ flex: 1 }}
       resizeMode="cover"
     >
-      <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.header}>Enrolment Form</Text>
-
-        <Text style={styles.label}>First Name</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your first name"
-          value={form.name}
-          onChangeText={(v) => handleChange("name", v)}
-        />
-
-        <Text style={styles.label}>Surname</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your surname"
-          value={form.surname}
-          onChangeText={(v) => handleChange("surname", v)}
-        />
-
-        <Text style={styles.label}>Email Address</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter your email"
-          value={form.email}
-          onChangeText={(v) => handleChange("email", v)}
-          keyboardType="email-address"
-        />
-
-        <Text style={styles.label}>Select Course</Text>
-        <View style={styles.pickerContainer}>
-          <Picker
-            selectedValue={form.course}
-            onValueChange={(value) => handleChange("course", value)}
-          >
-            <Picker.Item label="-- Choose a course --" value="" />
-            {courses.map((c, index) => (
-              <Picker.Item key={index} label={c.label} value={c.value} />
-            ))}
-          </Picker>
-        </View>
-
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-          <Text style={styles.buttonText}>Confirm Enrolment</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => router.back()}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={styles.screenContainer}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scrollContainer}
+          keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.backText}>Back</Text>
-        </TouchableOpacity>
-      </ScrollView>
+          <View style={styles.formBox}>
+            <Text style={styles.header}>Enrolment Form</Text>
+
+            <Text style={styles.label}>First Name</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your first name"
+              value={form.name}
+              onChangeText={(v) => handleChange("name", v)}
+            />
+
+            <Text style={styles.label}>Surname</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your surname"
+              value={form.surname}
+              onChangeText={(v) => handleChange("surname", v)}
+            />
+
+            <Text style={styles.label}>Email Address</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your email"
+              value={form.email}
+              onChangeText={(v) => handleChange("email", v)}
+              keyboardType="email-address"
+            />
+
+            <Text style={styles.label}>Select Course</Text>
+            <View style={styles.pickerContainer}>
+              <Picker
+                selectedValue={form.course}
+                onValueChange={(value) => handleChange("course", value)}
+              >
+                <Picker.Item label="-- Choose a course --" value="" />
+                {courses.map((c, index) => (
+                  <Picker.Item key={index} label={c.label} value={c.value} />
+                ))}
+              </Picker>
+            </View>
+
+            <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+              <Text style={styles.buttonText}>Confirm Enrolment</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.backButton}
+              onPress={() => router.back()}
+            >
+              <Text style={styles.backText}>Back</Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20 },
+  screenContainer: {
+    flex: 1,
+  },
+  scrollContainer: {
+    flexGrow: 1,
+    justifyContent: "center", // vertical centering
+    padding: 20,
+  },
+  formBox: {
+    width: "100%", // full width
+    backgroundColor: "rgba(255,255,255,0.9)",
+    borderRadius: 15,
+    padding: 20,
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    elevation: 6,
+  },
   header: {
     fontSize: 24,
     fontWeight: "bold",
@@ -141,14 +170,14 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 10,
     marginBottom: 15,
-    backgroundColor: "rgba(255,255,255,0.85)",
+    backgroundColor: "rgba(255,255,255,0.95)",
   },
   pickerContainer: {
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 8,
     marginBottom: 20,
-    backgroundColor: "rgba(255,255,255,0.85)",
+    backgroundColor: "rgba(255,255,255,0.95)",
   },
   button: {
     backgroundColor: "#28a745",
