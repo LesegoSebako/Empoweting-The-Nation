@@ -57,12 +57,12 @@ export default function Home() {
 
           {/* Info Section */}
           <View style={styles.infoContainer}>
-            <Text style={styles.infoTitle}>Our Location</Text>
+            <Text style={styles.infoTitle}>📍 Our Location</Text>
             <Text style={styles.infoText}>
               3565 Toka Street, Soweto, Johannesburg
             </Text>
 
-            <Text style={styles.infoTitle}>Contact Us</Text>
+            <Text style={styles.infoTitle}>📞 Contact Us</Text>
             <Text style={styles.infoText}>Phone: +27 11 123 4567</Text>
             <Text style={styles.infoText}>
               Email: info@empoweringthenation.co.za
@@ -82,16 +82,15 @@ const styles = StyleSheet.create({
   },
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.25)", // subtle overlay for contrast
+    backgroundColor: "rgba(0,0,0,0.25)",
     justifyContent: "flex-start",
   },
   contentContainer: {
-    marginTop: height / 2 + 1, // moved down by ~5 cm
+    marginTop: height / 2 - 100, // slightly lower from middle
     alignItems: "center",
     width: "90%",
     alignSelf: "center",
   },
-
   title: {
     fontSize: 28,
     fontWeight: "bold",
@@ -116,7 +115,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
   button: {
-    paddingVertical: 16,
+    paddingVertical: 18,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",

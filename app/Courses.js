@@ -4,6 +4,7 @@ import { Link } from "expo-router";
 import {
   Dimensions,
   FlatList,
+  ImageBackground,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -119,21 +120,29 @@ export default function Courses() {
   );
 
   return (
-    <FlatList
-      data={courses}
-      keyExtractor={(item) => item.id}
-      renderItem={renderItem}
-      numColumns={2}
-      contentContainerStyle={styles.container}
-      columnWrapperStyle={{ justifyContent: "space-between", marginBottom: 20 }}
-    />
+    <ImageBackground
+      source={require("../assets/images/courses-bg.jpg")} // Your background image
+      style={{ flex: 1 }}
+      resizeMode="cover"
+    >
+      <FlatList
+        data={courses}
+        keyExtractor={(item) => item.id}
+        renderItem={renderItem}
+        numColumns={2}
+        contentContainerStyle={styles.container}
+        columnWrapperStyle={{
+          justifyContent: "space-between",
+          marginBottom: 20,
+        }}
+      />
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     padding: 20,
-    backgroundColor: "#fff",
   },
   card: {
     borderRadius: 14,
